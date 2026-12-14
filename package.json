@@ -1,0 +1,10 @@
+{
+  "name": "skyvoice-admin-workspace",
+  "private": true,
+  "scripts": {
+    "install:admin": "npm install --prefix admin-dashboard",
+    "dev": "npm run dev --prefix admin-dashboard",
+    "build": "npm run build --prefix admin-dashboard",
+    "preview": "npm run preview --prefix admin-dashboard"
+  }
+}
