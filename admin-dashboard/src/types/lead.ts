@@ -26,6 +26,9 @@ export type CustomerLead = {
   city: string;
   profile: string;
   challenge: string;
+  mother_tongue: string | null;
+  age_group: string | null;
+  investment_readiness: string | null;
   created_at: string;
 };
 
