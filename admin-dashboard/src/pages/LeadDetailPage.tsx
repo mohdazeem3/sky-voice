@@ -152,6 +152,27 @@ export function LeadDetailPage() {
 
             <div className="detail-item">
               <div className="detail-item-label">
+                <span>Mother Tongue</span>
+              </div>
+              <div className="detail-item-value">{lead.mother_tongue || '—'}</div>
+            </div>
+
+            <div className="detail-item">
+              <div className="detail-item-label">
+                <span>Age Group</span>
+              </div>
+              <div className="detail-item-value">{lead.age_group || '—'}</div>
+            </div>
+
+            <div className="detail-item">
+              <div className="detail-item-label">
+                <span>Investment Readiness</span>
+              </div>
+              <div className="detail-item-value">{lead.investment_readiness || '—'}</div>
+            </div>
+
+            <div className="detail-item">
+              <div className="detail-item-label">
                 <Calendar size={15} />
                 <span>Submission Date</span>
               </div>

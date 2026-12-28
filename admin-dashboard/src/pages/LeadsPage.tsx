@@ -329,6 +329,9 @@ export function LeadsPage() {
                     <th>Mobile Number</th>
                     <th>City</th>
                     <th>Current Profile</th>
+                    <th>Mother Tongue</th>
+                    <th>Age Group</th>
+                    <th>Investment Readiness</th>
                     <th>Speaking Challenge</th>
                     <th>Submission Date</th>
                     <th className="col-action">Details</th>
@@ -354,6 +357,9 @@ export function LeadsPage() {
                       <td>
                         <span className="badge badge-soft">{lead.profile}</span>
                       </td>
+                      <td>{lead.mother_tongue || '—'}</td>
+                      <td>{lead.age_group || '—'}</td>
+                      <td>{lead.investment_readiness || '—'}</td>
                       <td className="cell-challenge" title={lead.challenge}>
                         {lead.challenge}
                       </td>
