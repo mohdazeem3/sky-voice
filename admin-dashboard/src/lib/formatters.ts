@@ -57,6 +57,9 @@ export function buildLeadsCsv(leads: CustomerLead[]): string {
     'City',
     'Current Profile',
     'Speaking Challenge',
+    'Mother Tongue',
+    'Age Group',
+    'Investment Readiness',
     'Submission Date',
   ];
 
@@ -67,6 +70,9 @@ export function buildLeadsCsv(leads: CustomerLead[]): string {
       escapeCsvCell(lead.city),
       escapeCsvCell(lead.profile),
       escapeCsvCell(lead.challenge),
+      escapeCsvCell(lead.mother_tongue ?? ''),
+      escapeCsvCell(lead.age_group ?? ''),
+      escapeCsvCell(lead.investment_readiness ?? ''),
       escapeCsvCell(formatDateTime(lead.created_at)),
     ].join(',')
   );
