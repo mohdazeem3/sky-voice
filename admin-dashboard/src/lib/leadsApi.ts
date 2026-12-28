@@ -43,7 +43,7 @@ function buildFilteredLeadsQuery(
   const client = assertClient();
   let query = client
     .from('leads')
-    .select('id, name, mobile, city, profile, challenge, created_at', { count: 'exact' });
+    .select('id, name, mobile, city, profile, challenge, mother_tongue, age_group, investment_readiness, created_at', { count: 'exact' });
 
   const cleanSearch = params.search.trim().replace(/[,()]/g, ' ').replace(/\s+/g, ' ');
   if (cleanSearch) {
@@ -117,7 +117,7 @@ export async function fetchLeadById(id: string): Promise<CustomerLead | null> {
   const client = assertClient();
   const { data, error } = await client
     .from('leads')
-    .select('id, name, mobile, city, profile, challenge, created_at')
+    .select('id, name, mobile, city, profile, challenge, mother_tongue, age_group, investment_readiness, created_at')
     .eq('id', id)
     .maybeSingle();
 
@@ -165,7 +165,7 @@ export async function fetchDashboardSummary(): Promise<DashboardSummary> {
     client.from('leads').select('*', { count: 'exact', head: true }).gte('created_at', todayStartIso),
     client
       .from('leads')
-      .select('id, name, mobile, city, profile, challenge, created_at')
+      .select('id, name, mobile, city, profile, challenge, mother_tongue, age_group, investment_readiness, created_at')
       .order('created_at', { ascending: false })
       .limit(6),
     client.from('leads').select('city, profile, created_at').order('created_at', { ascending: false }).limit(5000),
